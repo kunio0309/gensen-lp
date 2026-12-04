@@ -1,6 +1,6 @@
 (function(){
-  var T1=new Date('2026-12-06T20:00:00+09:00').getTime();
-  var END=new Date('2026-12-12T23:00:00+09:00').getTime();
+  var T1=new Date('2026-12-12T20:00:00+09:00').getTime();
+  var END=new Date('2026-12-17T23:00:00+09:00').getTime();
   function pad(n){return n<10?'0'+n:''+n}
   function tick(){
     var now=Date.now(), els=document.querySelectorAll('[data-countdown]');

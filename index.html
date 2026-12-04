@@ -155,6 +155,12 @@ br.sp{display:none}
 .clead{margin-top:20px;text-align:center;font-size:18px;font-weight:700}
 .clead b{background:linear-gradient(transparent 60%,#ffe9a0 60%)}
 .case .pr{white-space:nowrap}
+.case .crown{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:3px 12px;border-radius:30px;margin-bottom:6px}
+.case.top{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+.case.top .ph{border-bottom:0;border-right:2px solid var(--navy)}
+.case.top figcaption{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 28px}
+.case.top h3{font-size:22px}
+.case.top p b{font-size:52px}
 .dimg{aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid var(--navy);background:#dfeee9}
 .dimg img{display:block;width:100%;height:100%;object-fit:cover}
 .zero{margin:44px auto 0;max-width:760px;text-align:center;position:relative;background:#fff;border:3px solid var(--navy);border-radius:22px;padding:30px 24px 28px;box-shadow:6px 6px 0 var(--navy)}
@@ -202,6 +208,8 @@ br.sp{display:none}
 .day .dl li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--orange)}
 .day .dl li:last-child{color:var(--red);font-weight:900}
 .cnote{margin-top:24px;text-align:center;font-size:13px;color:#5b6b70}
+.easy{margin-top:40px;text-align:center;font-weight:700;font-size:20px;line-height:1.8;color:var(--navy)}
+.easy strong{display:block;margin-top:6px;font-weight:900;font-size:30px;line-height:1.5}
 
 /* ===== 4 年末 ===== */
 .season{background:var(--navy);color:#fff;padding:80px 0;text-align:center;position:relative;overflow:hidden}
@@ -291,11 +299,13 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
   .sec{padding:64px 0}
   .in{padding:0 18px}
   .h2{font-size:26px}
-  .stage{min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#123b2d 0,#1f5a40 100%)}
+  .stage{min-height:0;display:grid;grid-template-columns:100%;background:#123b2d}
   .stage::before{display:none}
-  .pic{position:relative;order:2;height:440px}
-  .pic>img{object-position:86% 50%}
-  .copy{width:auto;padding:22px 16px 18px;order:1}
+  .pic{position:relative;grid-area:1/1;height:auto}
+  .pic>img{object-position:90% 50%}
+  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,36,28,.78) 0,rgba(8,36,28,.62) 45%,rgba(8,36,28,.15) 72%,rgba(8,36,28,0) 85%)}
+  .copy{width:auto;padding:22px 16px 190px;grid-area:1/1;position:relative;z-index:2}
+  .panelwrap{grid-area:2/1}
   .badge{font-size:14px}
   .burst{font-size:17px}
   .fv h1{font-size:38px}
@@ -308,7 +318,7 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
   .cd .n{font-size:26px}
   .lab{left:50%;top:auto;transform:translate(-50%,0);margin-top:0}
   .lab{display:none}
-  .bub{right:4%;top:6%;font-size:17px;border-width:3px;box-shadow:3px 4px 0 var(--navy)}
+  .bub{right:4%;top:auto;bottom:62px;z-index:3;font-size:16px;border-width:3px;box-shadow:3px 4px 0 var(--navy)}
   .grid li{width:100%;font-size:16px}
   .ai p{font-size:19px;padding:10px 16px}
   .mosaic{margin-top:28px;border-width:3px;box-shadow:5px 5px 0 var(--navy)}
@@ -330,12 +340,16 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
   .rival{grid-column:1/3}
   br.sp{display:inline}
   .cgrid{grid-template-columns:1fr 1fr;gap:14px}
+  .case.top{grid-column:auto;display:block}.case.top .ph{border-right:0;border-bottom:2px solid var(--navy)}
+  .case.top figcaption{display:block;padding:12px 16px 14px}.case.top h3{font-size:13px}.case.top p b{font-size:22px}
+  .case .crown{font-size:11px;padding:2px 8px}
   .b2grid{grid-template-columns:1fr;gap:34px}
   .big2{margin-top:48px}
   .case h3{font-size:13px}.case p{font-size:12px}.case p b{font-size:19px}
   .case .pr{display:block}
   .case figcaption{padding:8px 10px 10px}
   .clead{font-size:15px;text-align:left}
+  .easy{font-size:16px;margin-top:32px}.easy strong{font-size:22px}
   .rill{margin-top:28px;box-shadow:5px 5px 0 var(--navy)}
   .lv p{font-size:15px}
   .punch{grid-template-columns:1fr}
@@ -388,7 +402,7 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
       <div class="panel" id="fv-panel">
         <p class="lead">物が捨てられる前の<strong>「源泉」</strong>で中古品を仕入れて販売する方法を、<strong>リサイクル事業17年目</strong>の講師が3日間で無料公開します。</p>
         <p class="cd" data-countdown><span data-label>DAY1スタートまで</span><span class="n" data-d>--</span><small>日</small><span class="n" data-h>--</span><small>時間</small><span class="n" data-m>--</span><small>分</small><span class="n" data-s>--</span><small>秒</small></p>
-        <p class="when">DAY1　12/6（日）20:00〜</p>
+        <p class="when">DAY1　12/12（土）20:00〜</p>
         <a class="cta" id="fv-cta" href="#" data-cta>無料で参加する！<small>LINEオープンチャットが開きます</small></a>
       </div>
     </div>
@@ -489,19 +503,21 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
 <section class="sec cases">
   <div class="in">
     <div class="center"><span class="eyebrow">実例</span><h2 class="h2">源泉から、<br class="sp"><span class="mk">実際に仕入れた物</span>。</h2></div>
-    <p class="clead">どんな物でも、手に入る可能性があります。<br>下は、<b>無料、またはお金を貰って仕入れて</b>、ヤフオクで売れた物の、ほんの一部です。</p>
+    <p class="clead">どんな物でも、手に入る可能性があります。<br>下記は、<b>無料、またはお金を貰って仕入れて</b>、ヤフオクやメルカリで売れた物の、ほんの一部です。</p>
     <div class="cgrid">
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item6.jpg" alt="STAUB ココットロンド 両手鍋の落札画面"></div><figcaption><h3>STAUB ココットロンド 両手鍋</h3><p>落札価格 <span class="pr"><b>42,100</b>円</span></p></figcaption></figure>
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item7.jpg" alt="テレサ・テンのカセットテープ全曲集の落札画面"></div><figcaption><h3>テレサ・テンのカセットテープ全曲集</h3><p>落札価格 <span class="pr"><b>64,499</b>円</span></p></figcaption></figure>
-      <figure class="case"><div class="ph"><img src="assets/jitsurei/item4.jpg" alt="ヤフオクで落札された中古品の落札画面"></div><figcaption><p>落札価格 <span class="pr"><b>80,500</b>円</span></p></figcaption></figure>
+      <figure class="case"><div class="ph"><img src="assets/jitsurei/item4.jpg" alt="レコードプレーヤーの落札画面"></div><figcaption><h3>レコードプレーヤー</h3><p>落札価格 <span class="pr"><b>80,500</b>円</span></p></figcaption></figure>
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item1.jpg" alt="バカラ ペアグラスの落札画面"></div><figcaption><h3>バカラ ペアグラス</h3><p>落札価格 <span class="pr"><b>10,000</b>円</span></p></figcaption></figure>
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item8.jpg" alt="徳田八十吉の香炉の落札画面"></div><figcaption><h3>徳田八十吉の香炉</h3><p>落札価格 <span class="pr"><b>111,000</b>円</span></p></figcaption></figure>
+      <figure class="case"><div class="ph"><img src="assets/jitsurei/item10.jpg" alt="初期のピカチュウのぬいぐるみの販売画面"></div><figcaption><h3>初期のピカチュウのぬいぐるみ</h3><p>販売価格 <span class="pr"><b>43,500</b>円</span></p></figcaption></figure>
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item5.jpg" alt="ジャンクのエンジンラジコンの落札画面"></div><figcaption><h3>ジャンクのエンジンラジコン</h3><p>落札価格 <span class="pr"><b>56,000</b>円</span></p></figcaption></figure>
-      <figure class="case"><div class="ph"><img src="assets/jitsurei/item3.jpg" alt="ヤフオクで落札された中古品の落札画面"></div><figcaption><p>落札価格 <span class="pr"><b>72,000</b>円</span></p></figcaption></figure>
+      <figure class="case"><div class="ph"><img src="assets/jitsurei/item3.jpg" alt="3年落ちの冷蔵庫の落札画面"></div><figcaption><h3>3年落ちの冷蔵庫</h3><p>落札価格 <span class="pr"><b>72,000</b>円</span></p></figcaption></figure>
       <figure class="case"><div class="ph"><img src="assets/jitsurei/item2.jpg" alt="マイクロカラーコンピュータ MC-10の落札画面"></div><figcaption><h3>マイクロカラーコンピュータ MC-10</h3><p>落札価格 <span class="pr"><b>34,800</b>円</span></p></figcaption></figure>
-      <figure class="case"><div class="ph"><img src="assets/jitsurei/item9.jpg" alt="尺八（在銘・約70cm）の落札画面"></div><figcaption><h3>尺八（在銘・約70cm）</h3><p>落札価格 <span class="pr"><b>362,000</b>円</span></p></figcaption></figure>
+      <figure class="case top"><div class="ph"><img src="assets/jitsurei/item9.jpg" alt="旧家から出た尺八の落札画面"></div><figcaption><h3>旧家から出た尺八</h3><p>落札価格 <span class="pr"><b>362,000</b>円</span></p></figcaption></figure>
     </div>
     <p class="cnote">※ 実際に無料で仕入れて販売したものです。同じ結果を約束するものではありません。</p>
+    <p class="easy">仕入れが0円なら、あとは<br class="sp">メルカリやヤフオクに出品するだけ。<strong>これなら、自分にも<br class="sp">できそうだと思いませんか？</strong></p>
     <div class="big2">
       <p class="big2h">こんな物まで、<span class="mk">源泉</span>から。</p>
       <div class="b2grid">
@@ -530,19 +546,19 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
   <div class="in">
     <div class="center"><span class="eyebrow">セミナー内容</span><h2 class="h2">3日間で、<span class="mk">源泉</span>まで遡ります。</h2></div>
     <div class="days">
-      <div class="day"><div class="hd"><b>DAY1</b><span>12/6（日）20:00〜</span></div><div class="dimg"><img src="assets/day1.jpg" alt="荒れた激流で、たくさんのボートがひしめく中、2人のボートが上流へこぎ出す" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">AIに奪われない仕事と、<br>「仕入れ0円」の正体</p><ul class="dl">
+      <div class="day"><div class="hd"><b>DAY1</b><span>12/12（土）20:00〜</span></div><div class="dimg"><img src="assets/day1.jpg" alt="荒れた激流で、たくさんのボートがひしめく中、2人のボートが上流へこぎ出す" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">AIに奪われない仕事と、<br>「仕入れ0円」の正体</p><ul class="dl">
 <li>この先、AIで無くなる仕事・残る仕事</li>
 <li>僕がリサイクルの仕事を始めたキッカケ</li>
 <li>なぜ「無料」で仕入れられるのか。なぜ「お金を貰って」仕入れられるのか</li>
 <li>「AIで自動で稼げる」話に、だまされないために</li>
 <li>AIには一生できない仕事の、正体</li></ul></div></div>
-      <div class="day"><div class="hd"><b>DAY2</b><span>12/9（水）20:00〜</span></div><div class="dimg"><img src="assets/day2_v2.jpg" alt="おだやかになった川を、青年が真剣な顔でボートをこいで上流へ進む" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">日本でいらない物が、<br>お金に変わる場所</p><ul class="dl">
+      <div class="day"><div class="hd"><b>DAY2</b><span>12/15（火）20:00〜</span></div><div class="dimg"><img src="assets/day2_v2.jpg" alt="おだやかになった川を、青年が真剣な顔でボートをこいで上流へ進む" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">日本でいらない物が、<br>お金に変わる場所</p><ul class="dl">
 <li>結果が出る人がふんでいる、5つの段階</li>
 <li>「古物市場」とは？ 日本でいらない物が売れる理由</li>
 <li>プロと奪い合わずに、相手に競り合ってもらう側になる方法</li>
 <li>お金をかけずに集める方法（一例を紹介）</li>
 <li>普通なら引き取り料44万円。いくらになった？</li></ul></div></div>
-      <div class="day"><div class="hd"><b>DAY3</b><span>12/12（土）20:00〜</span></div><div class="dimg"><img src="assets/day3.jpg" alt="静かな森の奥で、光り輝く源泉にたどり着く" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">「仕入れ0円」が、<br>稼げる本当の理由</p><ul class="dl">
+      <div class="day"><div class="hd"><b>DAY3</b><span>12/17（木）20:00〜</span></div><div class="dimg"><img src="assets/day3.jpg" alt="静かな森の奥で、光り輝く源泉にたどり着く" onerror="this.parentNode.remove()"></div><div class="bd"><p class="dt">「仕入れ0円」が、<br>稼げる本当の理由</p><ul class="dl">
 <li>昔より働く時間は減ったのに、収入が増えた理由</li>
 <li>中古の食器が「5秒」で売れて、海の向こうで使われるまで</li>
 <li>お金がない人は、何をすべきか？</li>
@@ -587,7 +603,7 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
       <div><dt>地方に住んでいてもできますか？</dt><dd>できます。不用品は、どの地域の家にもあります。実際に地方で取り組んでいる人もいますし、私自身も地方で活動しています。地方ならではの進め方は、セミナーでお話しします。</dd></div>
       <div><dt>倉庫やトラックがないとできませんか？</dt><dd>倉庫もトラックも不要です。自家用車や、必要であればレンタカーでも大丈夫です。</dd></div>
       <div><dt>年齢や体力に自信がない、女性でもできますか？</dt><dd>できます。すべての物を扱う必要はないので、重い物はやらないという選び方もできます。実は私自身、この1年で重い物を持った記憶がありません（笑）</dd></div>
-      <div><dt>法律上、問題はないですか？</dt><dd>古物商許可を取り、法律に沿って行う仕事です。許可の取り方もセミナーでお話しします。</dd></div>
+      <div><dt>古物商許可は必要ですか？</dt><dd>仕入れた品物をご自分で販売する場合は、古物商許可が必要です。許可をお持ちでない方は、これから取得していただいてもいいですし、許可がなくてもできる方法もあります。くわしくはご相談ください。</dd></div>
       <div><dt>他の人と奪い合いになりませんか？</dt><dd>多くの人が仕入れを奪い合っているのは「下流」です。物が捨てられる前の「源泉」には、ほとんど人がいません。</dd></div>
     </dl>
   </div>
@@ -600,7 +616,7 @@ footer{background:var(--navy);color:#b8c4d4;text-align:center;font-size:12px;pad
     <p class="sum">誰もいない「源泉」まで、一緒に遡りましょう。</p>
     <div class="card">
       <p class="cd" data-countdown><span data-label>DAY1スタートまで</span><span class="n" data-d>--</span><small>日</small><span class="n" data-h>--</span><small>時間</small><span class="n" data-m>--</span><small>分</small><span class="n" data-s>--</span><small>秒</small></p>
-      <p class="when">DAY1 12/6（日）・DAY2 12/9（水）・DAY3 12/12（土）　各20:00〜</p>
+      <p class="when">DAY1 12/12（土）・DAY2 12/15（火）・DAY3 12/17（木）　各20:00〜</p>
       <a class="cta" href="#" data-cta>無料で参加する！<small>LINEオープンチャットが開きます</small></a>
     </div>
   </div>
